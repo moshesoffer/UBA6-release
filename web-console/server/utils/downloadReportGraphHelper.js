@@ -116,7 +116,7 @@ const downloadReportsGraph = async (req, res, sampleRate) => {
 		let previousTimestamp = 0;
 		let maxTemperature = -9999;
 		testResults.forEach((testResult, index) => {
-			logger.info(`downloadReportsGraph [${req.params?.reportID} ${index}] `);
+//			logger.info(`downloadReportsGraph [${req.params?.reportID} ${index}] `);
 			const currentPlanIndex = testResult.planIndex;
 			const currentStepIndex = testResult.stepIndex;
 			const planStep = planArr[currentPlanIndex];
@@ -157,6 +157,7 @@ const downloadReportsGraph = async (req, res, sampleRate) => {
 			planByStepIndex[currentStepIndex].temperatureArr.push(testResult.temperature);
 			const deltaT = testResult.timestamp - previousTimestamp;
 			planByStepIndex[currentStepIndex].capacitySum += ((testResult.current / 1000/*[A]*/) * deltaT);
+//			logger.info(`cap is %d: [${index}] curr: [${testResult.current / 1000}], deltaT: [${deltaT}], cap: [${planByStepIndex[currentStepIndex].capacitySum}]`);
 			planByStepIndex[currentStepIndex].energySum += planByStepIndex[currentStepIndex].capacitySum * (testResult.voltage / 1000/*[V]*/);
 
 			previousTimestamp = testResult.timestamp;

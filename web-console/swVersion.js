@@ -1,4 +1,4 @@
 // swVersion.js
 export const webConsole = {
-    SW_VERSION: '25Nov026',
+    SW_VERSION: '01Dec026',
 };
