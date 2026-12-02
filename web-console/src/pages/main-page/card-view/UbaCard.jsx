@@ -69,7 +69,7 @@ export default function UbaCard({row}) {
 	    .join(':');
 	};
 
-	const printCard = (channelIndex, size) => {
+	const printCard = (isDual, channelIndex, size) => {
 		let sx = {borderRight: 'solid',
 				  borderRightWidth: '1px',
 				  borderColor: 'solid',
@@ -160,18 +160,46 @@ export default function UbaCard({row}) {
 							.
 						</span>
 
-					    <span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
-							{String('voltage:').padEnd(8, ' ')} <b>{getVoltage(row?.[channelIndex]?.voltage).slice(0, 8)}</b>
+						<span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
+						    {String('voltage:').padEnd(8, ' ')}
+						    <b>
+						        {String(
+						            getVoltage(
+						                isDual === false
+						                    ? row?.[channelIndex]?.voltage
+						                    : ((Number(row?.[0]?.voltage) || 0) +
+						                       (Number(row?.[1]?.voltage) || 0)) / 2
+						            ) ?? ''
+						        ).trimEnd()}
+						    </b>
 						</span>
 
-					    <span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
-							{String('current:').padEnd(9, ' ')} 
-						  	  	<b>{getChargeCurrent(row?.[channelIndex]?.current).slice(0, 10)}</b>
+						<span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
+						    {String('current:').padEnd(8, ' ')}
+						    <b>
+						        {String(
+						            getChargeCurrent(
+						                isDual === false
+						                    ? row?.[channelIndex]?.current
+						                    : ((Number(row?.[0]?.current) || 0) +
+						                       (Number(row?.[1]?.current) || 0)) / 2
+						            ) ?? ''
+						        ).trimEnd()}
+						    </b>
 						</span>
 
-					    <span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
-						  	{String('capacity:').padEnd(9, ' ')}
-						  		<b>{String(getCapacity(row?.[channelIndex]?.capacity)).slice(0, 10)}</b>
+						<span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
+						    {String('capacity:').padEnd(8, ' ')}
+						    <b>
+						        {String(
+						            getCapacity(
+						                isDual === false
+						                    ? row?.[channelIndex]?.capacity
+						                    : ((Number(row?.[0]?.capacity) || 0) +
+						                       (Number(row?.[1]?.capacity) || 0)) / 2
+						            ) ?? ''
+						        ).trimEnd()}
+						    </b>
 						</span>
 
 					    <span style={{ fontFamily: 'monospace', whiteSpace: 'pre' }}>
@@ -213,16 +241,16 @@ export default function UbaCard({row}) {
 				<CardContent>
 					<Grid container spacing={0}>
 						{row?.[0]?.parallelRun ? (
-							printCard(1, 12)
+							printCard(true, 1, 12)
 						 ) : <>
 						 	{row?.[0]?.channel === ubaChannel.A ? (
-								printCard(0, 6) 
+								printCard(false, 0, 6) 
 							) : (
 								<Grid item lg={6} sx={{borderRight: theme => `solid 1px ${theme.palette.divider}`,}}/>
 							)}
 
 							{row?.[1]?.channel === ubaChannel.B ? (
-								printCard(1, 6) 
+								printCard(false, 1, 6) 
 							) : (
 									<Grid item lg={6}/>
 								)
